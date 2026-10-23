@@ -155,10 +155,11 @@ require_once __DIR__ . '/02_01_b.php';
 </head>
 <body>
 <?php
+// HTML描画スタート後に関数定義している
 function lastIdCheck($file): int { /* ... */ }
 function convertNl(string $str): string { /* ... */ }
 
-// CSVファイル処理...
+// HTML描画スタート後にCSVファイル処理している
 $fp = fopen(__DIR__ . '/data.csv', 'a+') or die('file_open_error');
 flock($fp, LOCK_EX);
 // ...
@@ -263,7 +264,7 @@ fclose($fp);
     <p>登録に失敗しました。</p>
 <?php endif; ?>
 
-<p><a href="<?php echo htmlspecialchars($adminURL, ENT_QUOTES, 'UTF-8'); ?>">登録フォームに戻る</a></p>
+<p><a href="<?php echo htmlspecialchars($admin, ENT_QUOTES, 'UTF-8'); ?>">登録フォームに戻る</a></p>
 
 </body>
 </html>
@@ -273,7 +274,35 @@ https://github.com/ninton/smartybook/blame/a19575e7a3913d94c4771e5be779146d30850
 
 ---
 
-## 4. このリファクタリングがもたらすメリット
+## 4. 💡 補足：HTMLタグを `echo` / `print` で出力しない
+
+リファクタリング時に合わせて見直したい重要なポイントが、**「PHP側でHTMLタグを文字列として出力しない」** ということです。
+
+```php
+// ❌ 避けたほうが良い例（PHP文字列としてHTMLを出力）
+echo '<a href="' . $admin . '">登録フォームに戻る</a>';
+
+```
+
+```php
+// ⭕ ベターな例（HTMLの中に最小限のPHPを埋め込む）
+<a href="<?php echo htmlspecialchars($admin, ENT_QUOTES, 'UTF-8'); ?>">登録フォームに戻る</a><
+
+```
+
+**なぜ後者のほうがベターなのか？**
+
+1. **エディタの補完やハイライトが効く**
+文字列（`'...'`）の中にHTMLを書くと、エディタのHTML補完やシンタックスハイライト、Emmetなどの支援機能が効かなくなります。HTMLとして記述することでコーディングミスを防げます。
+2. **「出力時のエスケープ（Escape on Output）」が徹底できる**
+`echo` と同時に `htmlspecialchars` すると、ごちゃごちゃして読みにくくなるので、事前に `$admin = htmlspecialchars($admin);` とエスケープするスタイルがあります。ところが、これは、二重エスケープの原因になったり、「パッと見でエスケープ済みかどうかわからない」ため脆弱性を生みやすくなります。
+**原則として「変数には生の値を保持し、`echo` と同時に `htmlspecialchars` を呼ぶ」** スタイルに統一することで、出力箇所を見ただけで安全性がひと目で確認できるようになります。
+3. **HTML構造の可読性が上がる**
+PHPの文字列結合（`.`）が減り、HTMLのタグ構造がそのまま見えるため、マークアップの修正やCSSクラスの追加が圧倒的にやりやすくなります。
+
+---
+
+## 5. このリファクタリングがもたらすメリット
 
 1. **ヘッダー送信エラー（`Headers already sent`）の防止**
 リダイレクト（`header('Location: ...')`）やセッション操作（`session_start()`）が必要になった場合でも、HTML出力前にロジックを完結させておくことでエラーを防げます。
