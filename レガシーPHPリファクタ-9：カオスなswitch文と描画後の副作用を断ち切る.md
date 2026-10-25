@@ -29,8 +29,31 @@ switch ("$requestMethod.$action") {
         die();
 }
 
-// （中略：バリデーションやタイムスタンプの計算が一本道で続く）
-// ...
+if (!isset($form['prefecture'])) {
+    $form['prefecture'] = '';
+}
+
+if (!isset($form['rating'])) {
+    $form['rating'] = '';
+}
+
+if (!isset($form['where_arr'])) {
+    $form['where_arr'] = [];
+}
+
+// {html_select_date/time}用タイムスタンプを計算する
+$now = time();
+if (isset($form['startDate'])) {
+    makeTimeStamp($form, ['field_array' => 'startDate']);
+} else {
+    $form['startDate']['TimeStamp'] = $now;
+}
+
+if (isset($form['endDate_Year'])) {
+    makeTimeStamp($form, ['prefix' => 'endDate_']);
+} else {
+    $form['endDate_TimeStamp'] = $now + 7 * 24 * 3600;
+}
 
 $smarty = new Smarty();
 $smarty->assign('META', $META);
@@ -52,8 +75,10 @@ switch ("$requestMethod.$action") {
 
 ### (1) `switch` ➔ `if` ➔ `if` ➔ `switch` の構造が追跡しにくい
 
-最初のエントリポイント（前半の `switch`）でルーティングやテンプレートを決めたはずなのに、間に挟まる大量の共通前処理を抜けたあと、ファイルの一番下で**もう一度 `switch` が登場**します。
+最初のエントリポイント（前半の `switch`）でルーティングやテンプレートを決めたはずなのに、ファイルの一番下で**もう一度 `switch` が登場**します。
 1つのアクション（例：`POST.confirm`）のライフサイクルを追うために、ファイルの上から下へ視線を何度も往復させられる構造になっていました。
+
+また途中の if は、新規の入力フォームでここが成立するのか？action=confirmでここが成立するのか？コードを読んでも理解が難しい箇所でした。
 
 ### (2) `$smarty->display` の後で、セッション保存している
 
@@ -64,7 +89,7 @@ switch ("$requestMethod.$action") {
 
 ## 2. リファクタリング：「前処理 ➔ 処理 ➔ 表示」を関数に閉じ込める
 
-このカオスな構造を解消するため、アクションごと（`form`、`confirm`、`submit`）に処理を3つの関数へ分割しました。共通化できる部分があってもあえて無理に共通化せず、それぞれの関数内で完結させる方針にしています。
+このカオスな構造を解消するため、アクションごと（`form`、`confirm`、`submit`）に処理を3つの関数へ分割しました。共通化にはこだわらず、それぞれの関数内で完結させる方針にしています。
 
 ```php
 // ----- インライン関数定義 -----
