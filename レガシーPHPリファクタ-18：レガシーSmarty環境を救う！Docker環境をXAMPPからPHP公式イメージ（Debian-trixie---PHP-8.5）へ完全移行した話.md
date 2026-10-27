@@ -1,6 +1,4 @@
-今回は、開発基盤の根幹である **Dockerfile の近代化（XAMPP環境からPHP公式Dockerイメージへの移行）** について取り上げます。
-
-今回のテーマは、「Dockerfile の全面刷新」です。
+今回のテーマは、「Dockerfile の全面刷新」、開発基盤の根幹である **Dockerfile の近代化（XAMPP環境からPHP公式Dockerイメージへの移行）** について取り上げます。
 
 書籍執筆当時の2007年は、Windows + XAMPP が定番でした。その後、GitHub公開に向けてLinux環境へ移植し、CentOS + XAMPP の組み合わせ（最終的には `almalinux:8.10` + `xampp-linux-x64-7.4.11`）で追従させてきました。
 
