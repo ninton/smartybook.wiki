@@ -120,21 +120,20 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["apache2-foreground"]
 
 ```
-https://github.com/ninton/smartybook/blob/main/docker/app/Dockerfile
+https://github.com/ninton/smartybook/blob/main/docker/php-web/Dockerfile
 
-また、ディレクトリ構成も `docker/app/` と `docker/db/` にすっきりと整理されています。
+また、ディレクトリ構成も `docker/php-web/` と `docker/mariadb-db/` にすっきりと整理されています。
 
 ```text
 docker/
-├── app
-│   ├── Dockerfile
-│   ├── entrypoint.sh
-│   └── php_ini.sed
-└── db
-    ├── init
-    │   └── db_init.sql
-    └── my.cnf
-
+├── mariadb-db
+│   ├── init
+│   │   └── db_init.sql
+│   └── my.cnf
+└── php-web
+    ├── Dockerfile
+    ├── entrypoint.sh
+    └── php_ini.sed
 ```
 
 ---
@@ -155,7 +154,7 @@ docker/
 
 ### 3. ディレクトリ構成とベストプラクティスの準拠
 
-* **見通しの良い構造:** アプリケーション側（`docker/app/`）とデータベース側（`docker/db/`）に綺麗に分離され、標準的な Docker 開発のプラクティスに準拠した構造になりました。
+* **見通しの良い構造:** アプリケーション側（`docker/php-web/`）とデータベース側（`docker/mariadb-db/`）に綺麗に分離され、標準的な Docker 開発のプラクティスに準拠した構造になりました。
 * **正しいインストラクション順序:** `WORKDIR`、`ENTRYPOINT`、`CMD` をDockerのお作法に則った正しい順序で記述し、コンテナの挙動を直感的にしています。
 
 ### 4. 拡張機能とツールのスマートな管理
