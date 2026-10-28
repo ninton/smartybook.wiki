@@ -58,7 +58,7 @@
 
 ### JS / フロントエンド系
 
-* **Prettier (JS/CSS/YAML/MD/JSON 等)**: 揺るぎないコードフォーマットの統一。なお、自動生成物である `pnpm-lock.yaml` は整形規則が衝突しやすいため `.prettierignore` で除外しています。
+* **Prettier (JS/CSS/YAML/MD/JSON 等)**: コードフォーマットの統一。なお、自動生成物である `pnpm-lock.yaml` は整形規則が衝突しやすいため `.prettierignore` で除外しています。
 * **ESLint**: JavaScript のコード品質・作法チェック
 * **ts-check**: TypeScript による型チェック（JSDocを通した緩やかな型安全性の担保も含む）
 
