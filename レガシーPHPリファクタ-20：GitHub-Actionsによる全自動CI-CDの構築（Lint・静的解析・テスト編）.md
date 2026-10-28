@@ -54,7 +54,7 @@
 
 * **ShellCheck**: シェルスクリプトのバグやアンチパターンを検出
 * **Hadolint**: Dockerfile のベストプラクティス違反をチェック
-* **actionlint**: GitHub Actions のワークフロー定義ミスの検出（`github-check` ではなく `github-pr-annotations` を使い、コンポジットアクション側の権限問題をクリア）
+* **actionlint**: GitHub Actions のワークフロー定義ミスの検出
 
 ### JS / フロントエンド系
 
