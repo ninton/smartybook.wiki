@@ -121,7 +121,7 @@ make setup
 `make php-format-fix`
 `make php-lint`
 `make php-test`
-`make php-php-test-golden-master`
+`make php-test-golden-master`
 `pnpm run format:fix`
 `pnpm run lint`
 `pnpm run ts-check`
