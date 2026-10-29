@@ -115,15 +115,17 @@ make setup
 
 また、AIにコード修正を指示するときの締めくくりとしても、これらのコマンドを指定しておけば安心です。
 
-> **AIへの指示の最後に：**
-> 次の検証コマンドを実行してください
-> `make php-format-fix`
-> `make php-lint`
-> `make php-test`
-> `make php-php-test-golden-master`
-> `pnpm run format:fix`
-> `pnpm run lint`
-> `pnpm run ts-check`
+**AIへの指示の最後に：**
+```
+次の検証コマンドを実行してください
+`make php-format-fix`
+`make php-lint`
+`make php-test`
+`make php-php-test-golden-master`
+`pnpm run format:fix`
+`pnpm run lint`
+`pnpm run ts-check`
+```
 
 単なる単体テスト（Pest）だけでなく、レガシー改修で一番怖いデグレを防ぐ「クロールベースの Golden Master Test」や「PHPStanのbaseline更新」が、日常のワークフローにスムーズに組み込まれているのがポイントです。
 
