@@ -43,7 +43,7 @@ PHPのプロジェクトでは、ホストOS上で複数のPHPバージョンを
 | --- | --- | --- | --- |
 | **外側（Bridge）** | ホストOS | `Makefile` | ホストから Docker の中へ安全に命令を届ける唯一の窓口。<br><br>`make setup` だけで誰でも一発復旧！ |
 | **内側（PHP/App）** | Dockerコンテナ内 | `composer.json` (scripts) | 純粋な PHP 世界のツール集。<br><br>Dockerの存在は知らず、ポータブルに動く。 |
-| **内側（Host/Meta）** | ホストOS | `package.json` | Node/pnpm ツール群。<br><br>Dockerに入れず、PrettierやESLint等を爆速で回す。 |
+| **内側（Host/Meta）** | ホストOS | `package.json` | Node/pnpm ツール群。<br><br>Dockerに入らず、PrettierやESLint等を回す。 |
 
 それぞれのファイルの役割をもう少し詳しく見てみましょう。
 
