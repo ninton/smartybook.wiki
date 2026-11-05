@@ -86,8 +86,16 @@ class Guestbook_Smarty extends Smarty {
 ```
 
 
-* **名著『Smarty入門』の影響**
-2005年に山田祥寛氏によって出版された定番書『Smarty入門』でも同様のアプローチが一般化され、`MySmarty` クラスで説明されていました。
+* **『Smarty入門』や『XOOPS+Smartyカスタマイズガイド』の影響**
+
+   - 2005年 『Smarty入門』
+      - 同様のアプローチが一般化され、`MySmarty` クラスで説明されていました。
+      - https://www.shoeisha.co.jp/book/detail/9784798108834
+
+   - 2006年 『XOOPS+Smartyカスタマイズガイド ～SmartyでひろがるXOOPSリデザイン～』
+      - `class smarty_GuestBook extends smarty {`
+      - `class XoopsTpl extends Smarty`
+      - https://www.shuwasystem.co.jp/book/4798013064.html
 
 親クラスを拡張してコンストラクタでディレクトリを一括設定する手法は、当時においては「公式に推奨された正しいお作法」でした。
 
