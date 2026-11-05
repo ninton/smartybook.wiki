@@ -93,7 +93,7 @@ class Guestbook_Smarty extends Smarty {
       - https://www.shoeisha.co.jp/book/detail/9784798108834
 
    - 2006年 『XOOPS+Smartyカスタマイズガイド ～SmartyでひろがるXOOPSリデザイン～』
-      - `class smarty_GuestBook extends smarty {`
+      - `XoopsTpl` クラスが Smarty を extends していました。
       - `class XoopsTpl extends Smarty`
       - https://www.shuwasystem.co.jp/book/4798013064.html
 
