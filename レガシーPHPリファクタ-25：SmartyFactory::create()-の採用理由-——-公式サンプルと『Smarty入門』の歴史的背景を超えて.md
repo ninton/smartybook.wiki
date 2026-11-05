@@ -32,6 +32,7 @@ $smarty = new AppSmarty();
 ### (2) `SmartyFactory::create()`（ファクトリーアプローチ）
 
 オブジェクト指向の原則である「継承よりコンポジション（委譲）」やSOLID原則に沿ったモダンなアプローチです。
+https://github.com/ninton/smartybook/blob/main/app/Smarty/SmartyFactory.php
 
 ```php
 final readonly class SmartyFactory
