@@ -1,6 +1,6 @@
 2007年に共著として執筆した『速習Webテクニック Smarty動的Webサイト構築入門』のサンプルコードリポジトリ（`ninton/smartybook`）では、PHP 5.2 / Smarty 2 から PHP 8.5 / Smarty 5 への現代化を進めています。
 
-前回の記事で、各チャプタのエンドポイントPHPにおける Smarty の初期化処理を `SmartyFactory::create()` へ一元化しました。本記事では、Smarty界隈で長年普及している「`AppSmarty`（継承パターン）」ではなく、なぜあえて「`SmartyFactory::create()`（ファクトリーパターン）」を採用したのか、その設計上の理由を歴史的背景とともに解説します。
+前回の記事で、各チャプタのエンドポイントPHPにおける Smarty の初期化処理を `SmartyFactory::create()` へ一元化しました。本記事では、Smarty界隈で長年普及している「`AppSmarty`（継承アプローチ）」ではなく、なぜあえて「`SmartyFactory::create()`（ファクトリーアプローチ）」を採用したのか、その設計上の理由を歴史的背景とともに解説します。
 
 ---
 
