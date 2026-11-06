@@ -283,8 +283,7 @@ function initTableSort(headerRow) {
 
 SortNavigator クラスの呼び出し部分は、一見するとテンプレートがすっきり整然としているように見えます。
 
-```
-コード スニペット
+```html
   {$sortNavigator->setOption('asc_current' , '<img src="images/btn_asc_current.gif"  alt="" border="0" />')}
   {$sortNavigator->setOption('asc_link'    , '<img src="images/btn_asc.gif"          alt="" border="0" />')}
 
