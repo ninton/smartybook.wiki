@@ -50,6 +50,7 @@ Composer 1系では、`repositories` に `type: "pear"` を指定することで
 }
 
 ```
+https://github.com/ninton/smartybook/blob/e27c64b93af362b98288c3ada32ce16a389bd0b4/composer.json
 
 ### PHP 7.4 / 8.x での罠：`=& new` の置き換え
 
@@ -112,6 +113,8 @@ Packagist上にいくつかのパッケージは存在しているもののメ�
 }
 
 ```
+https://github.com/ninton/smartybook/blob/6fec44a25f2af812f84e8ba0d311a5f68623e3bb/composer.json
+
 
 これでComposer 2環境でも安定してレガシーライブラリをロードできるようになりました。
 
@@ -135,6 +138,7 @@ app/PearStub/
     └── ServicesAmazonStubTest.php
 
 ```
+https://github.com/ninton/smartybook/blob/main/app/PearStub/PagerStub.php
 
 これにより、古いPEARの仕様にテストが振り回されなくなり、アプリケーション本体のモダン化（PHP 8.5対応やクリーンな設計への置き換え）に集中できる基盤が整いました。
 
