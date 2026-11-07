@@ -66,9 +66,10 @@ DB_PASSWORD=password
 
 #### 4. `bootstrap/app.php` （環境変数の読み込み）
 
-Vlucas/phpdotenv などを利用して、プロジェクトルートの `.env` ファイルを読み込みます。
+bootstrap/app.php は[前回の記事](https://github.com/ninton/smartybook/wiki/%E3%83%AC%E3%82%AC%E3%82%B7%E3%83%BCPHP%E3%83%AA%E3%83%95%E3%82%A1%E3%82%AF%E3%82%BF-15%EF%BC%9A%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%81%AE%E5%88%9D%E6%9C%9F%E5%8C%96%E5%87%A6%E7%90%86%E3%82%92-%60bootstrap-app.php%60-%E3%81%B8%E9%9B%86%E7%B4%84)で作成しました。
 
-https://packagist.org/packages/vlucas/phpdotenv
+[vlucas/phpdotenv](https://packagist.org/packages/vlucas/phpdotenv) などを利用して、プロジェクトルートの `.env` ファイルを読み込みます。
+
 
 ```php
 // .env 読み込み
