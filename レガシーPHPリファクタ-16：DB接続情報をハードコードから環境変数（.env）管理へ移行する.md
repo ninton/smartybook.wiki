@@ -68,6 +68,8 @@ DB_PASSWORD=password
 
 Vlucas/phpdotenv などを利用して、プロジェクトルートの `.env` ファイルを読み込みます。
 
+https://packagist.org/packages/vlucas/phpdotenv
+
 ```php
 // .env 読み込み
 if (file_exists(PROJECT_ROOT . '/.env')) {
