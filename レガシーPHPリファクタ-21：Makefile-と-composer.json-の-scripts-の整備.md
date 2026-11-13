@@ -97,7 +97,7 @@ Makefileでラップしてあげれば、開発者はDockerの存在を忘れて
 
 ```bash
 # 1. PHP や Smarty をコミットする前
-make php-format-fix && make php-lint && make php-test && make php-php-test-golden-master
+make php-format-fix && make php-lint && make php-test && make php-test-golden-master
 
 # 2. JS、MD、YAML などの PHP 以外をコミットする前
 pnpm run format:fix && pnpm run lint && pnpm run ts-check
