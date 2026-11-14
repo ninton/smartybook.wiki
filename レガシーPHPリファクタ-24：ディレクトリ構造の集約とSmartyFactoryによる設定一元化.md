@@ -117,43 +117,7 @@ $smarty->display('pages/chapter4_1/index.tpl');
 ```
 ---
 
-## 3. コラム：Smarty初期化の設計アプローチ比較
-
-（`SmartyFactory::create()` vs `AppSmarty extends Smarty`）
-
-Smartyの設定を共通化する際、Smarty界隈でよく見られるアプローチとして **`AppSmarty extends Smarty`（継承クラス）** というスタイルもあります。今回のリファクタリングで採用した `SmartyFactory`（ファクトリーパターン）と比較してみましょう。
-
-### ① `AppSmarty extends Smarty` （継承アプローチ）
-
-```php
-class AppSmarty extends Smarty
-{
-    public function __construct()
-    {
-        parent::__construct();
-        $this->setTemplateDir(SMARTY_TEMPLATE_DIR);
-        $this->setCompileDir(SMARTY_COMPILE_DIR);
-        $this->setCacheDir(SMARTY_CACHE_DIR);
-    }
-}
-
-// 呼び出し側: new AppSmarty()
-
-```
-
-* **メリット**: `new AppSmarty()` とするだけで設定済みのインスタンスが取得でき、コードが直感的で手軽。
-* **デメリット（懸念点）**: サードパーティ製の巨大なライブラリクラスを「継承（extends）」すると、内部実装（コンストラクタの挙動やマジックメソッドなど）に強く結合してしまいます。将来的な Smarty のバージョンアップ時に予期せぬ不具合を踏みやすくなる（壊れやすい基底クラス問題）リスクがあります。
-
-### ② `SmartyFactory::create()` （ファクトリー・コンポジションアプローチ）
-
-* **メリット**: 「継承よりコンポジション（Composition over Inheritance）」の原則に則り、サードパーティの具象クラスへの依存を切り離せます。インスタンスの生成手順を一箇所に閉じ込めつつ、型ヒントは常に本家の `Smarty` を維持できるため、拡張性やメンテナンス性に優れます。
-
-サードパーティ製ライブラリを拡張・設定する際は、継承でラップするよりも**ファクトリーやコンポジションによってオブジェクトを組み立てる手法**のほうが、長期的なコードの健康度を保ちやすくなります。
-
-
----
-
-## 4. このリファクタリングのメリット
+## 3. このリファクタリングのメリット
 
 1. **ディレクトリ構造の集約と関心事の分離 (保守性の向上)**
 * **修正前**: チャプターごとに `templates` や `templates_c` が散在しており、共通パーツの置き場所がなく、ファイルの重複や管理コスト増を招いていました。また公開ディレクトリ配下であり、ディレクトリごとに `.htaccess` を置いてアクセス拒否を書く必要があるので、設定ミスのリスクが増えます。
