@@ -10,7 +10,7 @@ Smartyのインスタンス生成と初期化において、代表的な2つの�
 
 ### (1) `AppSmarty`（継承アプローチ）
 
-Smarty界隈や古くからの独自フレームワークで非常によく見られる伝統的な書き方です。
+Smarty界隈でよく見られる伝統的な書き方です。
 
 ```php
 class AppSmarty extends Smarty
