@@ -11,7 +11,7 @@ Smartyのバージョン：{$smarty.version}<br>
 
 ```
 
-Smarty公式ドキュメントの [`{$smarty}`](https://smarty-php.github.io/smarty/stable/designers/language-variables/language-variables-smarty/) 解説でも触れられている通り、`{$smarty.get}` や `{$smarty.post}` といったスーパーグローバル系へのアクセス経路が言語仕様として存在します。
+Smarty公式ドキュメントの [`{$smarty}`](https://smarty-php.github.io/smarty/stable/designers/language-variables/language-variables-smarty/) 解説でも触れられている通り、`{$smarty.get}` や `{$smarty.post}` といったスーパーグローバル系へのアクセス経路がSmarty言語仕様として存在します。
 
 書籍には、`{$smarty.get}` や `{$smarty.post}` といったスーパーグローバル系もまとめて表にしていました。
 当時の入門書としては「Smartyからこういう値も取れる」と網羅的に示す意味合いがありました。
