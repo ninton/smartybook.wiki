@@ -8,7 +8,7 @@
 
 Smartyのインスタンス生成と初期化において、代表的な2つのアプローチを比較します。
 
-### (1) `AppSmarty`（継承アプローチ）
+### (A) `AppSmarty`（継承アプローチ）
 
 Smarty界隈でよく見られる伝統的な書き方です。
 
@@ -29,7 +29,7 @@ $smarty = new AppSmarty();
 
 ```
 
-### (2) `SmartyFactory::create()`（ファクトリーアプローチ）
+### (B) `SmartyFactory::create()`（ファクトリーアプローチ）
 
 オブジェクト指向の原則である「継承よりコンポジション（委譲）」やSOLID原則に沿ったモダンなアプローチです。
 https://github.com/ninton/smartybook/blob/main/app/Smarty/SmartyFactory.php
@@ -52,7 +52,7 @@ $smarty = SmartyFactory::create();
 
 ```
 
-### (3) `SmartyHelper::init`（初期化ヘルパーアプローチ）
+### (C) `SmartyHelper::init`（初期化ヘルパーアプローチ）
 
 呼び出し側で生成した `Smarty` インスタンスを受け取り、ディレクトリやプラグインなどの初期化処理を適用するアプローチです。
 
@@ -83,7 +83,7 @@ $smarty = SmartyHelper::init(new Smarty());
 
 ## 2. 比較表
 
-| 評価項目 | (1) `AppSmarty` (継承) | (2) `SmartyFactory::create()` (ファクトリー) | (3) `SmartyHelper::init` (初期化ヘルパー) |
+| 評価項目 | (A) `AppSmarty` (継承) | (B) `SmartyFactory::create()` (ファクトリー) | (C) `SmartyHelper::init` (初期化ヘルパー) |
 | --- | --- | --- | --- |
 | **デザインパターン** | 継承 (Inheritance) | ファクトリー / コンポジション (Delegation) | 初期化ヘルパー / ミューテーション適用 |
 | **クラスの結合度** | **高い** (Smartyの内部構造に強く依存) | **低い** (インスタンスを生成して返すだけ) | **中〜低** (呼び出し側で `new Smarty()` を行う) |
@@ -135,11 +135,11 @@ class Guestbook_Smarty extends Smarty {
 
 それから約20年が経過し、PHPの言語仕様（PHP 8の `final readonly` やファクトリーパターン）やオブジェクト指向設計のベストプラクティスは大きく進化しました。長期にわたる保守・運用を見据えたとき、継承やヘルパーにはそれぞれ異なる設計上の特徴と懸念が見えてきます。
 
-### (1) 継承（`AppSmarty`）の罠：LSPとサードパーティ依存
+### (A) 継承（`AppSmarty`）の罠：LSPとサードパーティ依存
 
 「設定済みのSmartyが欲しいだけ」であるにもかかわらず、わざわざサブクラス（`AppSmarty`）を作ってしまうと、**「親クラス（Smarty）の契約を本当に完璧に満たせているか」という余計な設計上の検証コストとリスク**を背負うことになります。サードパーティ製ライブラリの内部仕様がバージョンアップによって変わった際、予期せぬ挙動を引き起こす原因にもなり得ます。
 
-### (3) 初期化ヘルパー（`SmartyHelper::init`）の安心感とミューテーションの懸念
+### (C) 初期化ヘルパー（`SmartyHelper::init`）の安心感とミューテーションの懸念
 
 初期化ヘルパーには、「入ってくるものも `Smarty`、出てくるものも `Smarty`」という型と流れの一貫性があり、既存の `new Smarty()` を目に見える形で残せる安心感があります。
 
@@ -148,7 +148,7 @@ class Guestbook_Smarty extends Smarty {
 * **オブジェクトの状態変更（ミューテーション）**：PHPではオブジェクトはハンドル経由で同一インスタンスを指すため、参照渡し（`&`）の有無や戻り値の利用有無に関わらず、渡されたインスタンスの中身を後から書き換える形になります。レガシーPHPで完全なイミュータブル設計を貫くのが難しい事情はあっても、状態変更を外部へ広げる形は避けたいところです。
 * **重ね合わせの罠**：`SmartyHelper::init($smarty); SmartyHelper::init2($smarty);` のように差分を関数呼び出しの重ね合わせで足していくと、呼び出し順への暗黙の依存が生まれ、`class AppSmarty2 extends AppSmarty` と派生クラスを増やしたときと同じ懸念に行き着きます。
 
-### (2) ファクトリー（`SmartyFactory::create()`）の強さ：生成の集約と疎結合
+### (B) ファクトリー（`SmartyFactory::create()`）の強さ：生成の集約と疎結合
 
 `SmartyFactory::create()` はクラスを拡張（継承）せず、ただ「設定を施した本家のインスタンスを組み立てて返す」だけです。
 
