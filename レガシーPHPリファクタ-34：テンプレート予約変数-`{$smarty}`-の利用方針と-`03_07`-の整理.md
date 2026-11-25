@@ -55,7 +55,11 @@ Smartyのバージョン：{$smarty.version}<br>
 | --- | --- | --- |
 | **◯** | `$smarty.config` | `{config_load}` と併用し、テンプレート内に閉じる表示設定を参照する用途。PHP側から `.conf` を参照しない前提で使う。 |
 | **◯** | `$smarty.section` / `$smarty.foreach` | テンプレート内のループ描画におけるインデックスや先頭・末尾判定などの表示制御。 |
+| **◯** | `$smarty.ldelim` / `$smarty.rdelim` | Smartyの区切り文字（既定では `{` / `}`）を出力する用途。テンプレート上で区切り文字を安全に表示したいときに使える。 |
+| **◯** | `$smarty.block.child` / `$smarty.block.parent` | テンプレート継承（`{block}` / `{extends}`）において、子ブロックの描画差し込みや親ブロックの呼び出しを行う構造制御。 |
 | **△** | `$smarty.version` / `$smarty.template` / `$smarty.now` | 動作確認やデバグ表示などの簡易確認に限定。業務ロジックや基準日時として使う値はPHP側から明示的に渡す。 |
+| **△** | `$smarty.current_dir` | 現在のテンプレートディレクトリを参照する用途。パス解決や動的インクルードに乱用するとディレクトリ構成への依存が強まるため、デバグや限定的な相対参照にとどめる。 |
+| **△** | `$smarty.template_object` | Smartyの内部テンプレートオブジェクト（`Smarty_Internal_Template` / `Template`）への参照。低レベルな確認や拡張用途に限定し、通常の描画ロジックからは触らないのが無難。 |
 | **☓** | `$smarty.get` / `$smarty.post` / `$smarty.cookie` / `$smarty.request` / `$smarty.session` / `$smarty.server` / `$smarty.env` | 入力検証のバイパスや責務混在の原因になりやすいため原則避け、PHP側で取得・検証・整形してアサインする。 |
 | **☓** | `$smarty.const` | テンプレート内の文字列参照はIDEの参照検索や静的解析の対象になりにくく変更影響を見落としやすいため、必要な値はPHP側から渡す。 |
 | **☓** | `$smarty.capture` | 出力の退避や文字列加工・正規表現などと絡むとテンプレートのロジック化・肥大化を招きやすいため、テンプレート分割やPHP側の見直しを検討する。 |
