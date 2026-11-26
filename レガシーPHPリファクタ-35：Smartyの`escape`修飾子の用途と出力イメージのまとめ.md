@@ -57,8 +57,6 @@ $smarty->display('pages/chapter3/03_09.tpl');
 * **普段使いと限定的用途の区切り**：`<hr>` やコメントで整理し、日常的に使う修飾子と、レガシー互換や特定用途向けの修飾子を区別しやすくしています。
 
 ```smarty
-オリジナル：{$text}<br>
-
 {*
 - html: <&>"'はエンティティ化、café・©・日本語はそのまま
 - 主な用途: HTMLエスケープ
@@ -146,7 +144,6 @@ hexentity：{$email|escape:"hexentity"}<br>
 ### ブラウザ上の見た目
 
 ```text
-オリジナル：A & B "quote" 'single' café © 日本語
 パラメータなし：A & B <tag> "quote" 'single' café © 日本語
 html：A & B <tag> "quote" 'single' café © 日本語
 htmlall：A & B <tag> "quote" 'single' café © 日本語
@@ -163,7 +160,6 @@ hexentity：A&B
 ### 生成されるHTMLソース
 
 ```html
-オリジナル：A & B <tag> "quote" 'single' café © 日本語<br>
 パラメータなし：A &amp; B &lt;tag&gt; &quot;quote&quot; &#039;single&#039; café © 日本語<br>
 html：A &amp; B &lt;tag&gt; &quot;quote&quot; &#039;single&#039; café © 日本語<br>
 htmlall：A &amp; B &lt;tag&gt; &quot;quote&quot; &#039;single&#039; caf&eacute; &copy; 日本語<br>
