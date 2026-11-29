@@ -68,8 +68,7 @@ smarty-lint:
 
 ## 初期ルール設定（`smarty-lint.rules.xml`）
 
-設定ファイル `smarty-lint.rules.xml` を用意しました。
-運用方針に合わないルールや、現場のコメント文化と衝突するルールは `<ignore>` で除外しています。
+まずは設定ファイル `smarty-lint.rules.xml` を用意しました。運用方針に合わないルールや、現場のコメント文化と衝突するルールは `<ignore>` で除外しています。
 
 ```xml
 <?xml version="1.0" ?>
@@ -120,7 +119,7 @@ School : {$school} <br>
 
 「最初から全ルールを有効化して一括修正」ではなく、**一度 `<ignore>` に入れてから、1ルールずつ解除してAIに修正させ、PR化する** 進め方をとりました。
 
-まず AIに現状のエラー一覧を作ってもらいます。
+まず、AIに現状のエラー一覧を作ってもらいます。
 
 ```text
 `make smarty-lint` を実行して、エラー一覧を作ってください
@@ -137,9 +136,11 @@ School : {$school} <br>
     <rule name="Whitespace.TagsWhitespace.Smarty" />
 ```
 
+
 ### 1. `Whitespace.TagsWhitespace.Smarty` の解消（HTML出力への影響なし）
 
-`smarty-lint.rules.xml` から `Whitespace.TagsWhitespace.Smarty` を削除し、以下の順で進めます。
+`smarty-lint.rules.xml` から `Whitespace.TagsWhitespace.Smarty` を削除します。
+`make smarty-lint` を実行すると、エラーは `Whitespace.TagsWhitespace.Smarty` だけのはずです。
 
 たとえば、単一行の Smarty タグの閉じカッコ `}` 直前に不要なスペースがあると、次のように検出されます。
 
@@ -156,12 +157,14 @@ FOUND 1 ERROR(S) AFFECTING 1 LINE(S)
 
 ```smarty
 {if $value }
+
 ```
 
 修正後（期待するコード）：
 
 ```smarty
 {if $value}
+
 ```
 
 具体的な進め方は次の通りです。
