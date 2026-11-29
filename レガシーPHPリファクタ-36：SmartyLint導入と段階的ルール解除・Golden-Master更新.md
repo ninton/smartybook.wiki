@@ -2,8 +2,8 @@
 
 Smarty テンプレートの Lint ツールとして、`smarty/smarty-lint`（リポジトリ：`umakantp/SmartyLint`）を導入しました。一定のダウンロード数があり、メンテナンス・アップデートも続いているため、導入することにしました。
 
-- https://github.com/umakantp/SmartyLint
-- https://packagist.org/packages/smarty/smarty-lint
+* [https://github.com/umakantp/SmartyLint](https://github.com/umakantp/SmartyLint)
+* [https://packagist.org/packages/smarty/smarty-lint](https://packagist.org/packages/smarty/smarty-lint)
 
 ```bash
 composer require --dev smarty/smarty-lint
@@ -24,7 +24,7 @@ composer require --dev smarty/smarty-lint
     # ========================================
     # ファイル変更検出系
     # ========================================
-    - name: Detect changed files
+- name: Detect changed files
       uses: dorny/paths-filter@v4
       id: paths_filter
       with:
@@ -32,12 +32,12 @@ composer require --dev smarty/smarty-lint
         list-files: shell
         filters: |
           tpl:
-            - added|modified: 'templates/**/*.tpl'
+- added|modified: 'templates/**/*.tpl'
 
     # ========================================
     # Smarty テンプレート Lint系
     # ========================================
-    - name: Run smarty-lint
+- name: Run smarty-lint
       if: ${{ steps.paths_filter.outputs.tpl == 'true' }}
       shell: bash
       run: composer run-script smarty-lint ${{ steps.paths_filter.outputs.tpl_files }}
@@ -95,8 +95,8 @@ smarty-lint:
 
 * **`Commenting.FileComment` / `Commenting.FileNoComment**`
 作者リポジトリのサンプル（`demo/good_file.tpl`）にあるようなファイルヘッダ・`@param` コメントを要求するルールです。ドキュメントとしては望ましいものの、`@param` の型や変数名が実際のテンプレートと一致しているかまでは検証されないため、今回は無効化して担当者の裁量に委ねます。
+[https://github.com/umakantp/SmartyLint/blob/master/demo/good_file.tpl](https://github.com/umakantp/SmartyLint/blob/master/demo/good_file.tpl)
 
-https://github.com/umakantp/SmartyLint/blob/master/demo/good_file.tpl
 ```tpl
 {**
  * Display's user information.
@@ -108,6 +108,7 @@ https://github.com/umakantp/SmartyLint/blob/master/demo/good_file.tpl
 Name : {$name} <br>
 Company : SmartyLint <br>
 School : {$school} <br>
+
 ```
 
 * **`Commenting.Fixme.TaskFound` / `Commenting.Todo.TaskFound**`
@@ -134,8 +135,16 @@ School : {$school} <br>
     <rule name="Indent.DisallowTabIndent.TabsUsed" />
     <rule name="Whitespace.SuperfluousWhitespace.EmptyLines" />
     <rule name="Whitespace.TagsWhitespace.Smarty" />
+
 ```
 
+### なぜ「プロンプトで絞る」より「設定で1ルールに絞る」ほうがぶれにくいのか
+
+大量のエラーが出力される状態で「このルールだけ拾って直して」とAIに指示するよりも、**設定側で対象ルールだけに絞ったうえで「出たエラーを修正して」とシンプルに指示する** ほうが、AIの挙動がぶれにくくなります。
+
+* **ノイズが減り、対象箇所に集中しやすい**：関係のないルールのエラー行が大量に混ざっていると、見落としや余計な修正が起きやすくなります。出力を1ルール分に絞れば、対象ファイルと行番号に集中できます。
+* **指示が単純になり、判断ミスが減る**：「特定ルールを抽出して修正」という条件分岐をプロンプトから外し、「`make smarty-lint` の指摘を解消する」という単一ゴールにできます。
+* **差分確認もしやすい**：1ルール分の修正だけがPRやdiffに現れるため、意図しない変更が混ざっていないかを確認しやすくなります。
 
 ### 1. `Whitespace.TagsWhitespace.Smarty` の解消（HTML出力への影響なし）
 
@@ -216,10 +225,10 @@ FOUND 1 ERROR(S) AFFECTING 1 LINE(S)
     # ========================================
     # Smarty テンプレート Lint系
     # ========================================
-    - name: Run smarty-lint
+- name: Run smarty-lint
       shell: bash
       run: make smarty-lint
 
 ```
 
-段階的にルールを剥がして Golden Master で出力を担保しながら進めたことで、既存テンプレート群に対しても大きな手戻りを避けつつ Lint 基盤を定着させることができました。
+ツール側の設定で出力を1ルールずつ絞り込み、Golden Master で出力を担保しながら進めたことで、AIの修正精度を保ちつつ既存テンプレート群に Lint 基盤を定着させることができました。
