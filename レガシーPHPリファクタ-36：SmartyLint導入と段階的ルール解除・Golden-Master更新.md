@@ -216,7 +216,7 @@ FOUND 1 ERROR(S) AFFECTING 1 LINE(S)
 
 また、`Commenting.Fixme.TaskFound` は無視ルールに残したままですが、実際には `FIXME` も解消しています。中には不要なコードになっていたものもあり、思い切って削除しました。
 
-ルールの解消が進んだことで、変更ファイルだけでなく `make smarty-lint` として固定ターゲットで走らせられる状態になったため、GitHub Actions のワークフローも次のようにシンプル化しました。
+ルールの解消が進んだことで、変更ファイルではなく、固定ターゲット(templates)で走らせられる状態になったため、GitHub Actions のワークフローも次のようにシンプル化しました。
 
 ```yaml
     # ========================================
@@ -227,7 +227,7 @@ FOUND 1 ERROR(S) AFFECTING 1 LINE(S)
     # ========================================
 - name: Run smarty-lint
       shell: bash
-      run: make smarty-lint
+      run: composer run-script smarty-lint templates
 
 ```
 
