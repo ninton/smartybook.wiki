@@ -1,5 +1,5 @@
 今回はクライアント案件の Smarty ネタです。
-既存の Smarty プロジェクトに `Smarty::$escape_html = true`（設定上の `escape_html = true`）を導入し、既存画面の出力を壊さずに安全側へ倒していく作業を記録します。
+既存の Smarty プロジェクトに `escape_html = true`（Smarty の `escape_html` 設定）を導入し、既存画面の出力を壊さずに安全側へ倒していく作業を記録します。
 
 ---
 
@@ -18,6 +18,8 @@
 ## ステップ1：HTMLとして出力したい箇所に `nofilter` を付与する
 
 `escape_html = true` を有効にすると、意図的にHTMLタグや改行タグを出したい箇所までエスケープされてしまいます。まずはそうした箇所に `nofilter` をつけて、意図通りの出力を維持します。
+
+※ 外部入力や信頼できない文字列が混ざる可能性がある箇所には `nofilter` を付けないよう、元データの出所やエスケープ状態を確認したうえで適用します。
 
 ### 単一行のHTML変数
 
@@ -59,14 +61,14 @@ STYLE_SHEET	= '<link href="css/main.css" rel="stylesheet" type="text/css">'
 
 ### ステップ1の確認ポイント
 
-* `Smarty::escape_html = false` で Golden Master 合格
-* `Smarty::escape_html = true` で（修正箇所の）Golden Master 合格
+* `escape_html = false` で Golden Master（基準出力との一致）を確認
+* `escape_html = true` で、対象箇所の意図した出力・差分を確認
 
 ---
 
 ## ステップ2：`escape_html = true` で出た Golden Master 不一致をつぶす
 
-ここからが本番です。`Smarty::escape_html = true` を有効にした状態で Golden Master を走らせ、出力差分が出た箇所を1件ずつ原因調査して直していきます。
+ここからが本番です。`escape_html = true` を有効にした状態で Golden Master を走らせ、出力差分が出た箇所を1件ずつ原因調査して直していきます。
 
 ### パターンA：修飾子の順番違いで `&amp;amp;` になるケース
 
@@ -77,7 +79,7 @@ STYLE_SHEET	= '<link href="css/main.css" rel="stylesheet" type="text/css">'
 
 ```
 
-`/images/path/to/image.jpg` を `/thumbnail.php?w=300&amp;path=/images/path/to/image.jpg` に置き換えていますが、`Smarty::escape_html = true` にすると出力がこうなります。
+`/images/path/to/image.jpg` を `/thumbnail.php?w=300&amp;path=/images/path/to/image.jpg` に置き換えていますが、`escape_html = true` にすると出力がこうなります。
 
 ```text
 /thumbnail.php?w=300&amp;amp;path=/images/path/to/image.jpg
@@ -88,12 +90,15 @@ STYLE_SHEET	= '<link href="css/main.css" rel="stylesheet" type="text/css">'
 
 #### 対応
 
-`escape:html` を最後に適用するように修正します。
+置換（`replace`）を行ってからエスケープが効くように整えます。Smarty の修飾子は左から順に評価されるため、置換後の文字列に対して `escape:html`（または設定上の自動エスケープ）が適用されるよう順番や記述を整えます。
 
 ```smarty
-<img src="{$img_src|replace:"/images/":"/thumbnail.php?w=300&amp;path=|escape:html"}">
+{* 例：置換後に escape:html を適用する *}
+<img src="{$img_src|replace:"/images/":"/thumbnail.php?w=300&amp;path="|escape:html}">
 
 ```
+
+※ 実際のテンプレートや Smarty バージョンの修飾子解釈に合わせて、意図した文字列になるか出力結果で必ず確認します。
 
 ### パターンB：URLクエリパラメータに `escape:url` を明示するケース
 
@@ -104,12 +109,14 @@ STYLE_SHEET	= '<link href="css/main.css" rel="stylesheet" type="text/css">'
 
 ```
 
-`Smarty::escape_html = true` にしても Golden Master 上の違いは出ませんが、明示的に `escape:url` を適用するように修正しておくと安心です。
+`escape_html = true` にしただけでは Golden Master 上の違いが出ないケースもありますが、クエリ値に `&` や `?`、空白や記号が含まれる可能性を考えると、URLパラメータとして `escape:url` を明示しておくと安心です。
 
 ```smarty
 <img src="/thumbnail.php?w=300&amp;path={$img_src|escape:url}">
 
 ```
+
+※ パス全体を `escape:url` にすると `/` まで `%2F` にエンコードされるため、クエリパラメータとして渡すのか、パス構造を維持する必要があるのかを確認してから適用します。
 
 ### パターンC：HTMLタグを含まない複数行で `escape:html|nl2br` を使っている場合
 
@@ -122,7 +129,7 @@ HTMLタグを含まない複数行データに対して、`escape:html` の後�
 
 ```
 
-`escape:html|nl2br` の後に、`Smarty::escape_html = true` の `escape:html` が適用されて、`<br />` タグがHTMLエスケープされてしまうので、`nofilter` をつけます。
+`escape:html|nl2br` の後に、`escape_html = true` によるHTMLエスケープが適用されて、`<br />` タグがエスケープされてしまうため、`nofilter` をつけます（元データがエスケープ済みであることを前提とします）。
 
 ### パターンD：改行を含まないはずの変数で `nl2br` を使っている場合
 
@@ -148,25 +155,25 @@ HTMLタグを含まない複数行データに対して、`escape:html` の後�
 
 ```
 
-Golden Master の基準データに改行を追加して、`nl2br` 修飾子と `nofilter` をつけます。
+改行が `<br />`（または `<br>`）で出力されるよう `nl2br` と `nofilter` をつけ、Golden Master の基準データ側も意図した出力に合わせて更新・確認します。
 
 ---
 
 ## ステップ3：二段階リリースで安全に切り替える
 
-一通りの修正を終えたら、両方の設定モードで Golden Master の合格を確認したうえで、段階的にリリースします。
+一通りの修正を終えたら、両方の設定モードで Golden Master の確認を行ったうえで、段階的にリリースします。
 
-1. **`Smarty::escape_html = false` で Golden Master 合格を確認**
-2. **`Smarty::escape_html = true` で Golden Master 合格を確認**
-3. **`Smarty::escape_html = false` のまま、マージ、リリース**
-4. **`Smarty::escape_html = true` にして、マージ、リリース**
-5. **リリース後、`templates_c/*.php` を削除して、再コンパイルを促す**
+1. **`escape_html = false` で Golden Master 合格を確認**
+2. **`escape_html = true` で Golden Master（意図した変更・基準更新を含む）を確認**
+3. **`escape_html = false` のまま、マージ、リリース**
+4. **`escape_html = true` にして、マージ、リリース**
+5. **リリース後、`templates_c/*.php` の削除など、環境に合わせてコンパイル済みキャッシュのクリア・再コンパイルを促す**（サブディレクトリ構成や複数台構成がある場合は対象範囲もあわせて確認）
 
 ---
 
 ## まとめ
 
 * 脆弱性対策は後回しになりがちだが、無理のない範囲で自動エスケープの土台を作っておくと安心につながる
-* 既存 Smarty プロジェクトに `Smarty::escape_html = true` を導入する際は、まず `nofilter` で意図したHTML出力（単一行・`nl2br`・設定値）を守る
-* Golden Master の差分を見ながら、修飾子の適用順（`escape:html` の位置）、`escape:url` の明示、`nl2br` の要否・`nofilter` 付与を整える
-* `false` / `true` 両方の Golden Master 合格を確認し、`false` リリース → `true` リリース → `templates_c/*.php` 削除による再コンパイルで安全に切り替える
+* 既存 Smarty プロジェクトに `escape_html = true` を導入する際は、まず `nofilter` で意図したHTML出力（単一行・`nl2br`・設定値）を守る
+* Golden Master の差分を見ながら、修飾子の適用順、`escape:url` の適用範囲（`/` の扱い）、`nl2br` の要否・`nofilter` 付与を整える
+* `false` / `true` 両方のモードで確認したあと、`false` リリース → `true` リリース → コンパイル済みキャッシュのクリア（`templates_c/*.php` 削除など）で安全に切り替える
