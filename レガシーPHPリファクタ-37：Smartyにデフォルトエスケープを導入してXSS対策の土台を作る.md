@@ -1,5 +1,5 @@
 今回はクライアント案件の Smarty ネタです。
-既存の Smarty プロジェクトに `escape_html = true`（Smarty の `escape_html` 設定）を導入し、既存画面の出力を壊さずに安全側へ倒していく作業を記録します。
+既存の Smarty プロジェクトにデフォルトエスケープ `escape_html = true`（Smarty の `escape_html` 設定）を導入し、既存画面の出力を壊さずに安全側へ倒していく作業を記録します。
 
 ---
 
